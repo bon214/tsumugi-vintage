@@ -29,15 +29,20 @@ jobs:
           cache: npm
       - name: Install exact dependencies
         run: npm ci
-      - name: Export public catalogue and build
+      - name: Export public catalogue
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-        run: |
-          npm run export:live
-          npm run build
+        run: npm run export:live
+      - name: Build public storefront
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
